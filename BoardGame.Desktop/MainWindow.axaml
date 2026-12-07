@@ -1,0 +1,132 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BoardGame.Desktop.MainWindow"
+        Title="Игра-ходилка • Лабораторная работа 4"
+        Width="1150" Height="775" MinWidth="1000" MinHeight="730"
+        WindowStartupLocation="CenterScreen" Background="#101722" Foreground="#EDF3FA"
+        FontFamily="avares://BoardGame.Desktop/Assets/Fonts#DejaVu Sans">
+  <Window.Styles>
+    <Style Selector="Button.action">
+      <Setter Property="Background" Value="#243244"/>
+      <Setter Property="Foreground" Value="#F0F5FA"/>
+      <Setter Property="BorderBrush" Value="#34485F"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="14,9"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.action:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#33495F"/>
+    </Style>
+    <Style Selector="Button.roll">
+      <Setter Property="Background" Value="#67E5CB"/>
+      <Setter Property="Foreground" Value="#102A28"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Padding" Value="15,11"/>
+      <Setter Property="FontSize" Value="15"/>
+    </Style>
+    <Style Selector="Button.roll:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#9FF0DF"/>
+      <Setter Property="Foreground" Value="#102A28"/>
+    </Style>
+    <Style Selector="TextBlock.subtle">
+      <Setter Property="Foreground" Value="#B0BED0"/>
+    </Style>
+    <Style Selector="TextBlock.eyebrow">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="Foreground" Value="#79DCCB"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="LetterSpacing" Value="1.15"/>
+    </Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="Auto,*,Auto" Margin="26,20,26,15">
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,17">
+      <StackPanel Spacing="1">
+        <TextBlock Classes="eyebrow" Text="ЛАБОРАТОРНАЯ РАБОТА 04   /   ВАРИАНТ 4"/>
+        <TextBlock FontSize="32" FontWeight="Bold" Text="Игра-ходилка"/>
+        <TextBlock Classes="subtle" FontSize="13" Text="Два игрока · Один кубик · До 30-й клетки нужно дойти точным броском"/>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+        <Button Classes="action" x:Name="NewButton" Click="NewGame" Content="Новая игра" AutomationProperties.Name="Новая игра"/>
+        <Button Classes="action" x:Name="LoadButton" Click="LoadGame" Content="Загрузить" AutomationProperties.Name="Загрузить"/>
+        <Button Classes="action" x:Name="SaveButton" Click="SaveGame" Content="Сохранить" AutomationProperties.Name="Сохранить"/>
+      </StackPanel>
+    </Grid>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,296" ColumnSpacing="16">
+      <Border Grid.Column="0" Background="#182333" BorderBrush="#2C3E53" BorderThickness="1"
+              CornerRadius="14" Padding="18,14,18,15">
+        <Grid RowDefinitions="Auto,Auto,*,Auto">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="2">
+              <TextBlock Text="Игровое поле" FontSize="22" FontWeight="Bold"/>
+              <TextBlock Text="Двигайтесь по номерам: каждая следующая строка идёт в обратную сторону."
+                         Classes="subtle" FontSize="12" TextWrapping="Wrap"/>
+            </StackPanel>
+            <Border Grid.Column="1" VerticalAlignment="Center" CornerRadius="8" Background="#233348"
+                    Padding="10,5" Margin="8,0,0,0">
+              <TextBlock Text="01 — 30" FontWeight="Bold" Foreground="#A6D4EA" FontSize="12"/>
+            </Border>
+          </Grid>
+          <Grid Grid.Row="1" ColumnDefinitions="Auto,*" Margin="0,11,0,8">
+            <TextBlock Text="СТАРТ  00" FontSize="11" FontWeight="Bold" Foreground="#B0BED0"
+                       VerticalAlignment="Center" Margin="2,0,9,0"/>
+            <StackPanel x:Name="StartTokens" Grid.Column="1" Orientation="Horizontal" Spacing="5" Height="22"
+                        VerticalAlignment="Center"/>
+          </Grid>
+          <UniformGrid x:Name="BoardGrid" Grid.Row="2" Columns="6" Rows="5"/>
+          <WrapPanel Grid.Row="3" x:Name="Legend" Margin="1,8,0,0" Orientation="Horizontal"/>
+        </Grid>
+      </Border>
+
+      <Grid Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="12">
+        <Border Background="#182333" BorderBrush="#2C3E53" BorderThickness="1" CornerRadius="14" Padding="15">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="eyebrow" x:Name="TurnLabel" Text="СЕЙЧАС ХОДИТ"/>
+            <TextBlock x:Name="TurnName" FontSize="24" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+            <StackPanel Spacing="5" x:Name="PlayersBox"/>
+            <Border CornerRadius="10" Background="#223147" Padding="10,8">
+              <Grid ColumnDefinitions="46,*" ColumnSpacing="10">
+                <Border CornerRadius="8" BorderBrush="#506982" BorderThickness="1" Background="#192638"
+                        Width="46" Height="46" ToolTip.Tip="Значение последнего броска">
+                  <Canvas Width="40" Height="40" HorizontalAlignment="Center" VerticalAlignment="Center"
+                          x:Name="DieFace"/>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                  <TextBlock Text="Последний бросок" Classes="subtle" FontSize="12"/>
+                  <TextBlock x:Name="DieValue" FontWeight="Bold" FontSize="15"/>
+                </StackPanel>
+              </Grid>
+            </Border>
+            <Button x:Name="RollButton" Classes="roll" HorizontalAlignment="Stretch"
+                    Click="PlayTurn" Content="Бросить кубик" AutomationProperties.Name="Бросить кубик"/>
+          </StackPanel>
+        </Border>
+        <Border Grid.Row="1" Background="#182333" BorderBrush="#2C3E53" BorderThickness="1"
+                CornerRadius="14" Padding="15,12">
+          <Grid RowDefinitions="Auto,Auto,*">
+            <TextBlock Text="Журнал партии" FontSize="18" FontWeight="Bold"/>
+            <TextBlock Text="Последние события — сверху" Classes="subtle" FontSize="11" Grid.Row="1"
+                       Margin="0,2,0,6"/>
+            <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+              <StackPanel x:Name="LogBox" Spacing="6"/>
+            </ScrollViewer>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <Grid Grid.Row="2" ColumnDefinitions="Auto,*" Margin="0,11,0,0" ColumnSpacing="9">
+      <Border Width="8" Height="8" VerticalAlignment="Center" CornerRadius="4" Background="#67E5CB"
+              x:Name="StatusLight"/>
+      <TextBlock x:Name="StatusText" Grid.Column="1" Classes="subtle" FontSize="12"
+                 Text="Автосохранение после каждого хода: savegame.json" TextWrapping="Wrap"/>
+    </Grid>
+  </Grid>
+</Window>

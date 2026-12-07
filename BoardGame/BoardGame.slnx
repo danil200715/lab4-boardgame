@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Элементы решения/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="../BoardGame.Tests/BoardGame.Tests.csproj" />
+  <Project Path="BoardGame.csproj" />
+  <Project Path="../BoardGame.Desktop/BoardGame.Desktop.csproj" />
+</Solution>
